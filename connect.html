@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect TikTok – Leo's Town</title><link rel="icon" href="assets/icon-256.png"><link rel="stylesheet" href="assets/style.css"></head>
+<body><header><img src="assets/icon-256.png" alt="Leo's Town logo"><h1>Leo's Town</h1><p>Weird town rules. One unlucky kid.</p></header>
+<nav><a href="index.html">Home</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="connect.html">Connect TikTok</a></nav><main>
+<section><h2>Connect the Leo's Town TikTok account</h2>
+<p>Leo's Town Uploader sends each finished episode to the channel's TikTok account as a <b>draft</b>. The channel owner then opens TikTok, reviews the draft, adds the caption and posts it.</p>
+<p>The tool asks for two permissions:</p>
+<ul><li><b>user.info.basic</b> – to show which TikTok account is connected.</li>
+<li><b>video.upload</b> – to send finished videos to that account's TikTok inbox as drafts.</li></ul>
+<p><button id="go" style="background:#fe2c55;color:#fff;border:0;border-radius:10px;padding:14px 22px;font-size:1.05rem;font-weight:700;cursor:pointer">Continue with TikTok</button></p>
+<p style="font-size:.9rem;color:#5b6675">Only the Leo's Town channel account is connected. You can remove access at any time in TikTok: Settings and privacy → Security → Apps and services permissions.</p></section>
+<script>
+const CLIENT_KEY = "sbawul18n15lqtk5z3";
+document.getElementById("go").onclick = () => {
+  const state = Math.random().toString(36).slice(2, 12);
+  const p = new URLSearchParams({client_key: CLIENT_KEY, scope: "user.info.basic,video.upload", response_type: "code",
+    redirect_uri: "https://leostown.komikuy.xyz/callback.html", state});
+  location.href = "https://www.tiktok.com/v2/auth/authorize/?" + p.toString();
+};
+</script>
+</main><footer>© 2026 Leo's Town</footer></body></html>
